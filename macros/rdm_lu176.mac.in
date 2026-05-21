@@ -1,0 +1,33 @@
+# Geant4 radioactive-decay-module Lu-176 model.
+
+/geometry/source ./outputs/lyso_radsource_geometry.gdml
+
+/Physics/SelectList QGSP_BERT_EM4
+/Physics/SelectList RadioactiveDecay
+/process/had/verbose 0
+/process/em/verbose 0
+
+/output/FileName ./outputs/rdm_lu176
+/output/SaveInit         true
+/output/SaveTrack        false
+/output/SaveDecay        true
+/output/SaveAtar         false
+/output/SaveTracker      false
+/output/SaveCalo         true
+/output/SaveSipm         true
+/output/SaveUpstream     false
+
+/run/initialize
+
+/gen/select radioactivity
+/gen/radioactivity/sourceType LYSO
+/gen/radioactivity/model Lu176RDM
+/gen/radioactivity/positionMode volume
+/gen/radioactivity/decaysPerEvent 1
+/gen/radioactivity/parameter double atomicNumber 71
+/gen/radioactivity/parameter double massNumber 176
+/gen/radioactivity/parameter energy excitationEnergy 0 keV
+/gen/radioactivity/parameter bool forceDecay true
+/gen/radioactivity/parameter time forcedLifetime 1 ps
+
+/run/beamOn @EVENTS@

@@ -1,0 +1,34 @@
+# Empirical beta/gamma proxy model.
+
+/geometry/source ./outputs/lyso_radsource_geometry.gdml
+
+/Physics/SelectList QGSP_BERT_EM4
+/process/had/verbose 0
+/process/em/verbose 0
+
+/output/FileName ./outputs/empirical_beta_gamma
+/output/SaveInit         true
+/output/SaveTrack        false
+/output/SaveDecay        true
+/output/SaveAtar         false
+/output/SaveTracker      false
+/output/SaveCalo         true
+/output/SaveSipm         true
+/output/SaveUpstream     false
+
+/run/initialize
+
+/gen/select radioactivity
+/gen/radioactivity/sourceType LYSO
+/gen/radioactivity/model EmpiricalBetaGamma
+/gen/radioactivity/positionMode volume
+/gen/radioactivity/decaysPerEvent 1
+/gen/radioactivity/parameter energyList gammaLinesKeV 306.8,201.8,88.3 keV
+/gen/radioactivity/parameter doubleList gammaProbabilities 1.000,0.833,0.155
+/gen/radioactivity/parameter double electronProbability 1.0
+/gen/radioactivity/parameter double gammaProbability 1.0
+/gen/radioactivity/parameter energy empiricalElectronMean 600 keV
+/gen/radioactivity/parameter energy empiricalElectronSigma 200 keV
+/gen/radioactivity/parameter energy empiricalElectronMin 50 keV
+
+/run/beamOn @EVENTS@

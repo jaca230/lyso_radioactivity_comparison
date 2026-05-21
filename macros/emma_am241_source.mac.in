@@ -1,0 +1,25 @@
+# Legacy Emma-style source generator: one monoenergetic alpha from tagged LYSO volumes.
+
+/geometry/source ./outputs/lyso_radsource_geometry.gdml
+
+/Physics/SelectList QGSP_BERT_EM4
+/process/had/verbose 0
+/process/em/verbose 0
+
+/output/FileName ./outputs/emma_am241_source
+/output/SaveInit         true
+/output/SaveTrack        false
+/output/SaveDecay        true
+/output/SaveAtar         false
+/output/SaveTracker      false
+/output/SaveCalo         true
+/output/SaveSipm         true
+/output/SaveUpstream     false
+
+/run/initialize
+
+/gen/select source
+/gen/source/type LYSO
+/gen/source/energy 5.4 MeV
+
+/run/beamOn @EVENTS@

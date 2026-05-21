@@ -1,0 +1,42 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Notebook/runtime clutter
+.ipynb_checkpoints/
+.jupyter/
+
+# Local environments and test caches
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Generated Monte Carlo outputs
+outputs/*
+!outputs/.gitkeep
+
+# Large or generated physics artifacts anywhere in the repo
+*.root
+*.rntuple
+*.parquet
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Rendered/generated geometry and logs
+*.log
+*.tmp
+*.bak
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*~
+.#*
+

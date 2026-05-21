@@ -1,0 +1,10 @@
+awkward
+ipykernel
+ipywidgets
+jupyter
+matplotlib
+numpy
+pandas
+tqdm
+uproot
+
